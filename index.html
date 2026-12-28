@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="logo.png" />
   <title>Maharshi Marbles And Minerals | Premium Marble from Rajasthan</title>
   <meta name="description" content="Maharshi Marbles And Minerals — Premier manufacturer of marble powder, marble chips & mineral products from Kishangarh, Rajasthan. 9+ years of excellence." />
   <meta name="keywords" content="Marble Powder Manufacturer, Marble Chips Supplier, White Marble Powder Rajasthan, Mineral Products Manufacturer, Kishangarh Marble" />
@@ -63,9 +64,9 @@
     }
     nav.scrolled { box-shadow: 0 4px 32px var(--shadow); }
 
-    .nav-brand {
-      display: flex; flex-direction: column; gap: 1px;
-    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-brand img { height: 56px; width: auto; }
+    .nav-brand-text { display: flex; flex-direction: column; gap: 1px; }
     .nav-brand strong {
       font-family: var(--ff-display);
       font-size: 1.35rem; font-weight: 600; letter-spacing: 0.02em;
@@ -646,8 +647,11 @@
 <!-- ── NAV ───────────────────────────────────────────────────── -->
 <nav id="navbar">
   <div class="nav-brand">
-    <strong>Maharshi Marbles</strong>
-    <span>& Minerals · Est. 2015</span>
+    <img src="logo.png" alt="Maharshi Marbles logo" />
+    <div class="nav-brand-text">
+      <strong>Maharshi Marbles</strong>
+      <span>& Minerals · Est. 2015</span>
+    </div>
   </div>
   <div class="nav-links" id="navLinks">
     <a onclick="goTo('home')" class="active" data-page="home">Home</a>
