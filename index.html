@@ -1449,25 +1449,42 @@
   }
 
   // Contact form
-  function submitForm() {
-    const name = document.getElementById('fname').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const msg = document.getElementById('msg').value.trim();
+  async function submitForm() {
+    const val = id => document.getElementById(id).value.trim();
+    const name = val('fname'), email = val('email'), msg = val('msg');
     if (!name || !email || !msg) {
       alert('Please fill in Name, Email and Message fields.');
       return;
     }
-    // Build mailto link for now (replace with actual backend/formspree later)
-    const subject = encodeURIComponent('Product Enquiry from ' + name);
-    const product = document.getElementById('product').value;
-    const qty = document.getElementById('qty').value;
-    const company = document.getElementById('company').value;
-    const phone = document.getElementById('phone').value;
-    const body = encodeURIComponent(
-      `Name: ${name}\nCompany: ${company}\nPhone: ${phone}\n\nProduct: ${product}\nQuantity: ${qty}\n\nMessage:\n${msg}`
-    );
-    window.location.href = `mailto:contact@maharishimarbles.in?subject=${subject}&body=${body}`;
-    document.getElementById('formSuccess').classList.add('visible');
+    const btn = document.querySelector('[onclick="submitForm()"]');
+    const success = document.getElementById('formSuccess');
+    success.classList.remove('visible');
+    btn.disabled = true;
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: '08ec9f6b-d281-4fbe-8be5-5da67d8e2ec6',
+          subject: 'Product Enquiry from ' + name,
+          name: name,
+          email: email,
+          company: val('company'),
+          phone: val('phone'),
+          product: val('product'),
+          quantity: val('qty'),
+          message: msg
+        })
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      success.classList.add('visible');
+      ['fname', 'email', 'company', 'phone', 'product', 'qty', 'msg'].forEach(id => document.getElementById(id).value = '');
+    } catch (err) {
+      alert('Sorry, your enquiry could not be sent. Please email contact@maharishimarbles.in.');
+    } finally {
+      btn.disabled = false;
+    }
   }
 </script>
 
