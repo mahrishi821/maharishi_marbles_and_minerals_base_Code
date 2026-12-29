@@ -641,6 +641,10 @@
       .hero-stats { gap: 1.5rem; }
     }
   </style>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "100s3ossniz");
+  </script>
 </head>
 <body>
 
@@ -1296,7 +1300,7 @@
       <!-- RIGHT FORM PANEL -->
       <div class="contact-form-section">
         <h3 class="form-title">Send an Enquiry</h3>
-        <div class="contact-form" id="contactForm">
+        <div class="contact-form" id="contactForm" data-clarity-mask="True">
           <div class="form-row">
             <div class="form-group">
               <label>Your Name *</label>
@@ -1342,6 +1346,7 @@
             <label>Message / Requirements *</label>
             <textarea id="msg" placeholder="Describe your requirement, grade needed, delivery location, or any questions..."></textarea>
           </div>
+          <p style="font-size:0.8rem;opacity:0.7;">We use your details only to reply to your enquiry. This site uses Microsoft Clarity cookies to understand how visitors use it.</p>
           <button class="btn btn-primary" onclick="submitForm()" style="align-self:flex-start;">
             Send Enquiry ↗
           </button>
@@ -1488,6 +1493,7 @@
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
       success.classList.add('visible');
+      if (window.clarity) window.clarity('event', 'enquiry_sent');
       ['fname', 'email', 'company', 'phone', 'product', 'qty', 'msg'].forEach(id => document.getElementById(id).value = '');
     } catch (err) {
       alert('Sorry, your enquiry could not be sent. Please email contact@maharishimarbles.in.');
@@ -1495,6 +1501,16 @@
       btn.disabled = false;
     }
   }
+</script>
+
+<script>
+  // Record each page view in Clarity (pages switch without a URL change)
+  const showPage = window.goTo;
+  window.goTo = function (page) {
+    showPage.apply(this, arguments);
+    window.clarity('set', 'page', page);
+    window.clarity('event', 'view_' + page);
+  };
 </script>
 
 </body>
