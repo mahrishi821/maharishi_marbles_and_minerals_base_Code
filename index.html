@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <title>Maharshi Marbles And Minerals | Premium Marble from Rajasthan</title>
-  <meta name="description" content="Maharshi Marbles And Minerals — Premier manufacturer of marble powder, marble chips & mineral products from Kishangarh, Rajasthan. 11+ years of excellence." />
+  <title>Maharishi Marbles And Minerals | Premium Marble from Rajasthan</title>
+  <meta name="description" content="Maharishi Marbles And Minerals — Premier manufacturer of marble powder, marble chips & mineral products from Kishangarh, Rajasthan. 11+ years of excellence." />
   <meta name="keywords" content="Marble Powder Manufacturer, Marble Chips Supplier, White Marble Powder Rajasthan, Mineral Products Manufacturer, Kishangarh Marble" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -647,9 +647,9 @@
 <!-- ── NAV ───────────────────────────────────────────────────── -->
 <nav id="navbar">
   <div class="nav-brand">
-    <img src="logo-small.png" alt="Maharshi Marbles logo" />
+    <img src="logo-small.png" alt="Maharishi Marbles logo" />
     <div class="nav-brand-text">
-      <strong>Maharshi Marbles</strong>
+      <strong>Maharishi Marbles</strong>
       <span>& Minerals · Est. 2015</span>
     </div>
   </div>
@@ -1041,7 +1041,7 @@
       <div class="story-text fade-up">
         <h3>"Where India's Marble Country Meets Industrial Precision"</h3>
         <p>
-          Maharshi Marbles And Minerals was founded in Kishangarh — the marble capital of India —
+          Maharishi Marbles And Minerals was founded in Kishangarh — the marble capital of India —
           with a single mission: to bring industrial-grade marble powder and chips of uncompromising
           quality to businesses across the country.
         </p>
@@ -1105,7 +1105,7 @@
     <!-- <p class="section-label" style="color:var(--gold-lt);">Credentials &amp; Compliance</p>
     <h2 class="section-title">Registered &amp; <em>Compliant</em></h2>
     <p style="color:rgba(245,240,232,0.7);max-width:560px;line-height:1.8;margin-top:1rem;font-size:0.95rem;">
-      Maharshi Marbles And Minerals operates as a GST-registered manufacturer in Rajasthan,
+      Maharishi Marbles And Minerals operates as a GST-registered manufacturer in Rajasthan,
       compliant with all applicable environmental and industrial regulations.
     </p> -->
     <!-- <div class="cert-grid" style="margin-top:2.5rem;">
@@ -1275,8 +1275,8 @@
             <div class="contact-icon">📱</div>
             <div class="contact-item-text">
               <h5>WhatsApp / Phone</h5>
-              <p>+91 98290 73626 <br />
-                <!-- <span style="font-size:0.75rem;opacity:0.6;">(Replace with actual number)</span></p> -->
+              <p><a href="tel:+919829073626" style="color:inherit;">+91 98290 73626</a><br />
+              <a href="tel:+916378241031" style="color:inherit;">+91 63782 41031</a></p>
             </div>
           </div>
           <div class="contact-item">
@@ -1314,8 +1314,8 @@
               <input type="email" id="email" placeholder="your@email.com" />
             </div>
             <div class="form-group">
-              <label>Phone / WhatsApp</label>
-              <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" />
+              <label>Phone / WhatsApp *</label>
+              <input type="tel" id="phone" required placeholder="+91 XXXXX XXXXX" />
             </div>
           </div>
           <div class="form-group">
@@ -1362,7 +1362,7 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <strong>Maharshi Marbles And Minerals</strong>
+      <strong>Maharishi Marbles And Minerals</strong>
       <span>Premium Marble · Kishangarh, Rajasthan</span>
       <p>
         Manufacturer and supplier of premium marble powder, marble chips and mineral products.
@@ -1398,7 +1398,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Maharshi Marbles And Minerals. Kishangarh, Ajmer, Rajasthan.</p>
+    <p>© 2026 Maharishi Marbles And Minerals. Kishangarh, Ajmer, Rajasthan.</p>
     <p>Domain: maharishimarbles.in</p>
   </div>
 </footer>
@@ -1452,12 +1452,18 @@
   async function submitForm() {
     const val = id => document.getElementById(id).value.trim();
     const name = val('fname'), email = val('email'), msg = val('msg');
-    if (!name || !email || !msg) {
-      alert('Please fill in Name, Email and Message fields.');
+    const phone = val('phone');
+    if (!name || !email || !phone || !msg) {
+      alert('Please fill in Name, Email, Phone and Message fields.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       alert('Please enter a valid email address.');
+      return;
+    }
+    const digits = phone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15 || /[^\d\s()+-]/.test(phone)) {
+      alert('Please enter a valid phone number (at least 10 digits).');
       return;
     }
     const btn = document.querySelector('[onclick="submitForm()"]');
