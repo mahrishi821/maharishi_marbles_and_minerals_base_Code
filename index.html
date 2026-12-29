@@ -1475,6 +1475,13 @@
     success.classList.remove('visible');
     btn.disabled = true;
     try {
+      // Save a copy to the Google Sheet (does not block the email)
+      fetch('https://script.google.com/macros/s/AKfycbxcvQtgfwmnXDkbdcKVM_SBZVmS-120nZ8HzKa4WmIUUNSUzuJ-EcewtwDnHt73rNXt/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        body: JSON.stringify({ name: name, email: email, phone: phone, company: val('company'), product: val('product'), quantity: val('qty'), message: msg })
+      }).catch(() => {});
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
