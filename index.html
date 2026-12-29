@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
   <title>Maharshi Marbles And Minerals | Premium Marble from Rajasthan</title>
-  <meta name="description" content="Maharshi Marbles And Minerals — Premier manufacturer of marble powder, marble chips & mineral products from Kishangarh, Rajasthan. 9+ years of excellence." />
+  <meta name="description" content="Maharshi Marbles And Minerals — Premier manufacturer of marble powder, marble chips & mineral products from Kishangarh, Rajasthan. 11+ years of excellence." />
   <meta name="keywords" content="Marble Powder Manufacturer, Marble Chips Supplier, White Marble Powder Rajasthan, Mineral Products Manufacturer, Kishangarh Marble" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -647,7 +647,7 @@
 <!-- ── NAV ───────────────────────────────────────────────────── -->
 <nav id="navbar">
   <div class="nav-brand">
-    <img src="logo.png" alt="Maharshi Marbles logo" />
+    <img src="logo-small.png" alt="Maharshi Marbles logo" />
     <div class="nav-brand-text">
       <strong>Maharshi Marbles</strong>
       <span>& Minerals · Est. 2015</span>
@@ -675,13 +675,13 @@
     <div class="hero-content">
       <p class="hero-eyebrow">Kishangarh, Rajasthan · India</p>
       <h1 class="hero-title">
-        Crafted from<br />
-        <em>Earth's Finest</em><br />
+        Crafted from
+        <em>Earth's Finest</em>
         Stone.
       </h1>
       <p class="hero-sub">
         Premium manufacturer of marble powder, marble chips &amp; mineral
-        products — trusted by industries across India for over 9 years.
+        products — trusted by industries across India for over 11 years.
       </p>
       <div class="hero-actions">
         <button class="btn btn-primary" onclick="goTo('products')">Explore Products ↗</button>
@@ -689,7 +689,7 @@
       </div>
       <div class="hero-stats">
         <div class="stat-item">
-          <div class="stat-num">9+</div>
+          <div class="stat-num">11+</div>
           <div class="stat-label">Years Experience</div>
         </div>
         <div class="stat-item">
@@ -1032,7 +1032,7 @@
   <div class="about-hero">
     <div style="padding:0 5vw;position:relative;z-index:1;">
       <p class="section-label">Our Story</p>
-      <h1 class="section-title">9 Years of <em>Marble Mastery</em><br />from Kishangarh</h1>
+      <h1 class="section-title">11 Years of <em>Marble Mastery</em><br />from Kishangarh</h1>
     </div>
   </div>
 
@@ -1046,7 +1046,7 @@
           quality to businesses across the country.
         </p>
         <p>
-          Over nine years, we have grown from a local supplier to a trusted manufacturer with
+          Over eleven years, we have grown from a local supplier to a trusted manufacturer with
           clients spanning the paint, construction, flooring, and chemical sectors.
           <!-- Our facility is equipped with modern milling and screening machinery, backed by
           in-house quality testing protocols. -->
@@ -1066,7 +1066,7 @@
           <p>Marble Capital of India</p>
         </div>
         <div class="story-tile story-tile-2">
-          <h4>9+ Years</h4>
+          <h4>11+ Years</h4>
           <p>In Business</p>
         </div>
         <div class="story-tile story-tile-3">
@@ -1113,7 +1113,7 @@
       <div class="cert-badge">Manufacturer · Not Trader</div>
       <div class="cert-badge">In-house Quality Testing</div>
       <div class="cert-badge">Kishangarh, Ajmer, RJ</div>
-      <div class="cert-badge">9+ Years in Operation</div>
+      <div class="cert-badge">11+ Years in Operation</div>
     </div> -->
   </section>
 
@@ -1366,7 +1366,7 @@
       <span>Premium Marble · Kishangarh, Rajasthan</span>
       <p>
         Manufacturer and supplier of premium marble powder, marble chips and mineral products.
-        Trusted by industries across India for over 9 years.
+        Trusted by industries across India for over 11 years.
       </p>
     </div>
     <div class="footer-col">
@@ -1398,7 +1398,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2024 Maharshi Marbles And Minerals. Kishangarh, Ajmer, Rajasthan.</p>
+    <p>© 2026 Maharshi Marbles And Minerals. Kishangarh, Ajmer, Rajasthan.</p>
     <p>Domain: maharishimarbles.in</p>
   </div>
 </footer>
@@ -1454,6 +1454,10 @@
     const name = val('fname'), email = val('email'), msg = val('msg');
     if (!name || !email || !msg) {
       alert('Please fill in Name, Email and Message fields.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      alert('Please enter a valid email address.');
       return;
     }
     const btn = document.querySelector('[onclick="submitForm()"]');
