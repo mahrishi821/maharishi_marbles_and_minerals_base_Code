@@ -1521,8 +1521,17 @@
 </script>
 
 <a href="https://wa.me/916378241031?text=Hello%2C%20I%20want%20to%20enquire%20about%20your%20products." target="_blank" rel="noopener" onclick="if(window.clarity)clarity('event','whatsapp_click')" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#25D366;color:#0b2e13;padding:12px 18px;border-radius:999px;font:600 15px sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);">Send on WhatsApp</a>
-<div id="noticeBar" hidden style="position:fixed;left:16px;bottom:76px;z-index:9998;max-width:calc(100% - 64px);background:#fff;color:#222;border:1px solid #ddd;border-radius:12px;padding:10px 14px;font:14px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);">We use visit details to improve this website. <a href="#" onclick="document.getElementById('privacyBox').showModal();return false;" style="color:#5a3a1a;">Privacy</a> <button type="button" onclick="document.getElementById('noticeBar').hidden=true;try{localStorage.setItem('noticeOk','1')}catch(e){}" style="margin-left:10px;padding:6px 18px;border:0;border-radius:999px;background:#5a3a1a;color:#fff;cursor:pointer;">OK</button></div>
-<dialog id="privacyBox" style="max-width:460px;margin:auto;border:0;border-radius:12px;padding:24px;font:15px/1.6 sans-serif;color:#222;"><h3 style="margin:0 0 12px;">Privacy</h3><p>We use the details you send us only to reply to your enquiry and prepare quotes. We never sell them.</p><p>We use trusted services, including Microsoft Clarity, to run this website and understand how it is used.</p><p>To see, correct or delete your details, email <a href="mailto:contact@maharishimarbles.in">contact@maharishimarbles.in</a>.</p><form method="dialog"><button style="padding:8px 20px;border:0;border-radius:999px;background:#5a3a1a;color:#fff;cursor:pointer;">Close</button></form></dialog>
+<div id="noticeBar" hidden style="position:fixed;left:16px;z-index:9998;max-width:calc(100% - 64px);background:#fff;color:#222;border:1px solid #ddd;border-radius:12px;padding:10px 14px;font:14px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);">We collect visit information to improve our website. <a href="#" onclick="document.getElementById('privacyBox').showModal();return false;" style="color:#5a3a1a;">Privacy policy</a> <button type="button" onclick="document.getElementById('noticeBar').hidden=true;try{localStorage.setItem('noticeOk','1')}catch(e){}" style="margin-left:10px;padding:6px 18px;border:0;border-radius:999px;background:#5a3a1a;color:#fff;cursor:pointer;">OK</button></div>
+<style>
+#privacyBox{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;width:min(480px,calc(100% - 32px));max-height:85vh;overflow:auto;border:0;border-radius:14px;padding:28px;font:15px/1.65 sans-serif;color:#222;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#privacyBox::backdrop{background:rgba(0,0,0,.45)}
+#privacyBox h3{margin:0 0 14px;font-size:20px}
+#privacyBox p{margin:0 0 14px}
+#privacyBox button{margin-top:6px;padding:10px 26px;border:0;border-radius:999px;background:#5a3a1a;color:#fff;cursor:pointer}
+#noticeBar{bottom:16px}
+@media (max-width:700px){#noticeBar{bottom:76px}}
+</style>
+<dialog id="privacyBox"><h3>Your Privacy</h3><p>We use the details you share with us only to respond to your enquiry and prepare your quotation. We never sell your information.</p><p>We rely on trusted services, including Microsoft Clarity, to run this website and understand how visitors use it.</p><p>To view, correct or delete your details, please email us at <a href="mailto:contact@maharishimarbles.in" style="color:#5a3a1a;">contact@maharishimarbles.in</a>.</p><form method="dialog"><button>Close</button></form></dialog>
 <script>(function(){var seen=false;try{seen=localStorage.getItem('noticeOk')==='1'}catch(e){}if(!seen)document.getElementById('noticeBar').hidden=false;})();</script>
 </body>
 </html>
